@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>幼儿uu_幼儿启蒙成长陪伴_幼儿亲子互动平台</title>
+<meta name="description" content="幼儿uu是专注幼儿启蒙成长与亲子互动的品牌，提供幼儿早教内容、亲子活动、成长陪伴方案与家庭育儿参考，帮助家长轻松陪伴孩子快乐成长。">
+<meta name="keywords" content="幼儿uu,幼儿启蒙,亲子互动,幼儿成长,早教陪伴">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+  :root{
+    --brand:#2f7d6f;
+    --brand-dark:#1f5a50;
+    --accent:#f2a03d;
+    --accent-soft:#ffe6c2;
+    --ink:#233230;
+    --muted:#5f6f6c;
+    --bg:#f4f8f6;
+    --card:#ffffff;
+    --line:#dbe6e2;
+    --radius:16px;
+    --shadow:0 10px 30px rgba(35,50,48,.08);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block;}
+  a{color:var(--brand-dark);text-decoration:none;}
+  a:hover,a:focus{color:var(--accent);outline:none;}
+  h1,h2,h3{line-height:1.35;margin:0 0 .6em;}
+  h1{font-size:clamp(1.7rem,4.2vw,2.9rem);letter-spacing:.5px;}
+  h2{font-size:clamp(1.35rem,3vw,2rem);}
+  h3{font-size:clamp(1.05rem,2.2vw,1.3rem);}
+  p{margin:0 0 1em;color:var(--muted);}
+  .wrap{width:min(1120px,92vw);margin:0 auto;}
+  .btn{
+    display:inline-block;padding:.7em 1.5em;border-radius:999px;border:2px solid transparent;
+    background:var(--brand);color:#fff;font-weight:600;cursor:pointer;transition:.25s;
+  }
+  .btn:hover,.btn:focus{background:var(--brand-dark);color:#fff;transform:translateY(-2px);}
+  .btn.ghost{background:transparent;border-color:var(--brand);color:var(--brand);}
+  .btn.ghost:hover{background:var(--brand);color:#fff;}
+  .btn.small{padding:.4em 1em;font-size:.86rem;}
+
+  /* Header */
+  header.site{
+    position:sticky;top:0;z-index:50;background:rgba(244,248,246,.92);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0;}
+  .logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.25rem;color:var(--brand-dark);letter-spacing:.5px;}
+  .logo .mark{
+    width:34px;height:34px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--accent));
+    display:grid;place-items:center;color:#fff;font-size:1rem;font-weight:800;
+  }
+  nav.links{display:flex;gap:1.4rem;align-items:center;}
+  nav.links a{font-size:.95rem;font-weight:600;color:var(--ink);position:relative;padding:.2rem 0;}
+  nav.links a::after{
+    content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--accent);transition:.25s;
+  }
+  nav.links a:hover::after,nav.links a:focus::after{width:100%;}
+  .burger{
+    display:none;background:transparent;border:2px solid var(--brand);border-radius:10px;
+    width:44px;height:44px;cursor:pointer;flex-direction:column;justify-content:center;gap:5px;align-items:center;
+  }
+  .burger span{display:block;width:20px;height:2px;background:var(--brand);transition:.25s;}
+  .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .burger[aria-expanded="true"] span:nth-child(2){opacity:0;}
+  .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+  /* Hero */
+  .hero{
+    position:relative;overflow:hidden;
+    background:linear-gradient(150deg,#e4f1ec 0%,#f4f8f6 55%,#fff3e0 100%);
+    padding:clamp(2.5rem,6vw,4.5rem) 0;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center;}
+  .badge{
+    display:inline-block;background:var(--accent-soft);color:#8a5a12;font-weight:700;
+    font-size:.8rem;padding:.35em 1em;border-radius:999px;margin-bottom:1rem;letter-spacing:.5px;
+  }
+  .hero p.lead{font-size:clamp(1rem,1.6vw,1.15rem);color:#42534f;max-width:34em;}
+  .hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem;}
+  .hero-figure{position:relative;}
+  .hero-figure img{border-radius:26px;box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover;width:100%;}
+  .hero-figure .float-card{
+    position:absolute;bottom:-18px;left:-10px;background:#fff;border-radius:14px;padding:.7rem 1rem;
+    box-shadow:var(--shadow);font-size:.85rem;font-weight:600;color:var(--brand-dark);display:flex;gap:.5rem;align-items:center;
+  }
+  .dot-live{width:9px;height:9px;border-radius:50%;background:#38b48b;box-shadow:0 0 0 4px rgba(56,180,139,.2);}
+
+  /* Sections generic */
+  section{padding:clamp(2.5rem,5.5vw,4rem) 0;}
+  .sec-head{max-width:44em;margin-bottom:2rem;}
+  .sec-head .kicker{color:var(--accent);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase;display:block;margin-bottom:.4rem;}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem;align-items:center;}
+
+  .card{
+    background:var(--card);border-radius:var(--radius);border:1px solid var(--line);
+    overflow:hidden;box-shadow:var(--shadow);transition:.3s;display:flex;flex-direction:column;
+  }
+  .card:hover,.card:focus-within{transform:translateY(-6px);border-color:#bcd8cf;}
+  .card img{aspect-ratio:16/10;object-fit:cover;width:100%;}
+  .card-body{padding:1.2rem 1.3rem 1.4rem;display:flex;flex-direction:column;flex:1;}
+  .card-body h3{margin-bottom:.4rem;}
+  .card-body p{font-size:.93rem;flex:1;}
+  .tag{
+    display:inline-block;background:#e8f4f0;color:var(--brand-dark);font-size:.75rem;
+    font-weight:700;padding:.25em .8em;border-radius:999px;margin-bottom:.6rem;
+  }
+  .meta{display:flex;gap:1rem;font-size:.8rem;color:#8a9a96;margin-top:.8rem;}
+
+  /* Features strip */
+  .features{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;}
+  .feat{background:var(--bg);border-radius:var(--radius);padding:1.4rem;border:1px solid var(--line);}
+  .feat .ico{
+    width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.3rem;
+    background:linear-gradient(135deg,var(--brand),#4fb39a);color:#fff;margin-bottom:.8rem;
+  }
+  .feat h3{font-size:1.05rem;margin-bottom:.3rem;}
+  .feat p{font-size:.88rem;margin:0;}
+
+  /* Filter / search */
+  .toolbar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:1.6rem;}
+  .search-box{flex:1 1 240px;display:flex;gap:.5rem;}
+  .search-box input{
+    flex:1;padding:.7em 1em;border-radius:999px;border:1.5px solid var(--line);font-size:.95rem;background:#fff;
+    color:var(--ink);
+  }
+  .search-box input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(47,125,111,.15);}
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem;}
+  .chip{
+    padding:.45em 1em;border-radius:999px;border:1.5px solid var(--line);background:#fff;
+    font-size:.85rem;font-weight:600;color:var(--muted);cursor:pointer;transition:.2s;
+  }
+  .chip:hover,.chip:focus{border-color:var(--brand);color:var(--brand);}
+  .chip.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+  .empty-tip{display:none;padding:1.2rem;text-align:center;color:var(--muted);background:#fff;border-radius:var(--radius);border:1px dashed var(--line);}
+
+  /* Activity list */
+  .act-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;}
+  .act{background:#fff;border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;}
+  .act img{aspect-ratio:16/9;object-fit:cover;}
+  .act .body{padding:1.2rem 1.3rem;display:flex;flex-direction:column;flex:1;}
+  .act-actions{display:flex;gap:.6rem;margin-top:1rem;flex-wrap:wrap;}
+  .act-actions .btn{padding:.42em 1em;font-size:.85rem;}
+  .btn-like.liked{background:var(--accent);color:#5a3a08;border-color:var(--accent);}
+  .btn-save.saved{background:#2f7d6f;color:#fff;border-color:#2f7d6f;}
+
+  /* FAQ */
+  .faq{max-width:52em;margin:0 auto;}
+  .faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.8rem;overflow:hidden;}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:none;padding:1.1rem 1.3rem;font-size:1rem;
+    font-weight:700;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  }
+  .faq-q:hover,.faq-q:focus{color:var(--brand);}
+  .faq-q .arrow{transition:.25s;color:var(--brand);font-weight:800;}
+  .faq-item.open .faq-q .arrow{transform:rotate(180deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.3rem;}
+  .faq-item.open .faq-a{max-height:320px;padding-bottom:1.1rem;}
+  .faq-a p{font-size:.93rem;margin:0;}
+
+  /* CTA banner */
+  .cta{
+    background:linear-gradient(135deg,var(--brand-dark),var(--brand) 60%,#3d9a82);
+    color:#fff;border-radius:24px;padding:clamp(2rem,4vw,3rem);text-align:center;
+  }
+  .cta h2{color:#fff;}
+  .cta p{color:#d9ece6;max-width:44em;margin:0 auto 1.5rem;}
+  .cta .btn{background:var(--accent);color:#4a3005;}
+  .cta .btn:hover{background:#ffb659;color:#4a3005;}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;text-align:center;}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem 1rem;}
+  .stat strong{display:block;font-size:clamp(1.5rem,3.5vw,2.2rem);color:var(--brand);}
+  .stat span{font-size:.85rem;color:var(--muted);}
+
+  /* Footer */
+  footer.site{background:#1c2a27;color:#b9ccc6;padding:3rem 0 1.5rem;margin-top:2rem;}
+  footer.site a{color:#cfe2dc;}
+  footer.site a:hover{color:var(--accent);}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem;margin-bottom:2rem;}
+  .foot-grid h3{color:#fff;font-size:1rem;margin-bottom:.8rem;}
+  .foot-grid ul{list-style:none;padding:0;margin:0;}
+  .foot-grid li{margin-bottom:.45rem;font-size:.9rem;}
+  .foot-brand .logo{color:#fff;margin-bottom:.8rem;}
+  .foot-brand p{color:#9fb5af;font-size:.88rem;}
+  .copyright{border-top:1px solid #2e403b;padding-top:1.3rem;font-size:.82rem;color:#8ba39d;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+
+  /* Toast */
+  .toast{
+    position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);
+    background:#1f5a50;color:#fff;padding:.7em 1.4em;border-radius:999px;font-size:.9rem;font-weight:600;
+    opacity:0;pointer-events:none;transition:.3s;z-index:200;box-shadow:0 8px 24px rgba(0,0,0,.2);
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  /* Back to top */
+  .totop{
+    position:fixed;right:20px;bottom:24px;width:46px;height:46px;border-radius:50%;
+    background:var(--brand);color:#fff;border:none;font-size:1.2rem;cursor:pointer;display:none;
+    box-shadow:var(--shadow);z-index:100;transition:.25s;
+  }
+  .totop:hover{background:var(--brand-dark);}
+  .totop.show{display:block;}
+
+  /* Modal */
+  .modal-bg{
+    position:fixed;inset:0;background:rgba(28,42,39,.55);display:none;place-items:center;z-index:300;padding:1rem;
+  }
+  .modal-bg.show{display:grid;}
+  .modal{
+    background:#fff;border-radius:20px;padding:1.8rem;max-width:480px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.25);
+    animation:pop .25s ease;
+  }
+  @keyframes pop{from{transform:scale(.94);opacity:0;}to{transform:scale(1);opacity:1;}}
+  .modal h3{margin-bottom:.6rem;}
+  .modal p{font-size:.93rem;}
+  .modal .btn{margin-top:.6rem;}
+
+  /* Responsive */
+  @media(max-width:1024px){
+    .hero-grid{grid-template-columns:1fr;gap:1.8rem;}
+    .grid-3{grid-template-columns:repeat(2,1fr);}
+    .feat-grid{grid-template-columns:repeat(2,1fr);}
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media(max-width:768px){
+    nav.links{
+      position:absolute;top:100%;left:0;right:0;background:#f4f8f6;flex-direction:column;
+      gap:0;padding:.5rem 0;border-bottom:1px solid var(--line);display:none;box-shadow:var(--shadow);
+    }
+    nav.links.open{display:flex;}
+    nav.links a{padding:.85rem 1.5rem;width:100%;border-bottom:1px solid var(--line);}
+    nav.links a::after{display:none;}
+    .burger{display:flex;}
+    .grid-3,.grid-2,.act-grid{grid-template-columns:1fr;}
+    .feat-grid,.stats{grid-template-columns:1fr 1fr;}
+    .toolbar{flex-direction:column;align-items:stretch;}
+    .hero-figure .float-card{left:0;bottom:-14px;}
+    .manual{display:none;}
+  }
+  @media(max-width:480px){
+    .feat-grid,.stats,.foot-grid{grid-template-columns:1fr;}
+    .hero-actions{flex-direction:column;}
+    .hero-actions .btn{text-align:center;}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important;scroll-behavior:auto;}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="幼儿uu 首页">
+      <span class="mark" aria-hidden="true">uu</span>
+      幼儿uu
+    </a>
+    <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mainnav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="links" id="mainnav" aria-label="主导航">
+      <a href="#intro">品牌介绍</a>
+      <a href="#program">启蒙内容</a>
+      <a href="#activities">亲子活动</a>
+      <a href="#stories">成长故事</a>
+      <a href="#faq">常见问题</a>
+      <a href="#contact">联系我们</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge">专注 0–6 岁幼儿启蒙陪伴</span>
+        <h1 id="hero-title">幼儿uu：让每一次亲子陪伴都有温度</h1>
+        <p class="lead">幼儿uu 以「玩中学、陪伴中成长」为理念，围绕幼儿启蒙、亲子互动与家庭成长场景，为每个家庭提供可落地的内容与活动方案。我们相信，孩子在生活里被认真回应的每一次好奇，都会成为成长的力量。</p>
+        <div class="hero-actions">
+          <a class="btn" href="#program">了解启蒙内容</a>
+          <a class="btn ghost" href="#activities">查看亲子活动</a>
+        </div>
+      </div>
+      <div class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=960&q=80" alt="家长与幼儿一起阅读绘本，进行幼儿uu亲子陪伴互动" loading="lazy">
+        <div class="float-card"><span class="dot-live" aria-hidden="true"></span>本周新增 128 个亲子陪伴方案</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section aria-label="品牌数据">
+    <div class="wrap stats">
+      <div class="stat"><strong>6</strong><span>年幼儿启蒙内容积累</span></div>
+      <div class="stat"><strong>1.2万+</strong><span>家庭参与亲子活动</span></div>
+      <div class="stat"><strong>320+</strong><span>原创启蒙陪伴方案</span></div>
+      <div class="stat"><strong>98%</strong><span>家长满意度回访</span></div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features" id="intro" aria-labelledby="intro-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Brand Concept</span>
+        <h2 id="intro-title">幼儿uu 的四个坚持</h2>
+        <p>幼儿uu 不是一所学校，而是一个围绕家庭场景的幼儿成长陪伴品牌。我们把启蒙知识拆成可以在家中完成的小事，把亲子互动变成日常里自然发生的习惯。</p>
+      </div>
+      <div class="feat-grid">
+        <div class="feat">
+          <div class="ico" aria-hidden="true">✦</div>
+          <h3>生活即启蒙</h3>
+          <p>洗手、整理玩具、认识蔬菜，都是幼儿uu 设计的启蒙切口，让成长发生在真实生活里。</p>
+        </div>
+        <div class="feat">
+          <div class="ico" aria-hidden="true">☺</div>
+          <h3>情绪被看见</h3>
+          <p>情绪识别与表达是幼儿阶段的重要课题，幼儿uu 提供亲子对话引导，帮助孩子说出感受。</p>
+        </div>
+        <div class="feat">
+          <div class="ico" aria-hidden="true">✎</div>
+          <h3>方案可落地</h3>
+          <p>每个活动都标注时长、材料与引导语，家长无需备课，十分钟也能完成一次高质量陪伴。</p>
+        </div>
+        <div class="feat">
+          <div class="ico" aria-hidden="true">♡</div>
+          <h3>家庭共成长</h3>
+          <p>幼儿uu 关注的不只是孩子，也关注家长在陪伴中的节奏与压力，提倡松弛而持续的成长。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Program with search + filter -->
+  <section id="program" aria-labelledby="program-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Enlightenment</span>
+        <h2 id="program-title">幼儿启蒙内容精选</h2>
+        <p>幼儿uu 的内容团队按月龄整理启蒙主题，覆盖语言表达、感官探索、动手能力与情绪认知。你可以通过关键词搜索或标签筛选，快速找到适合自家孩子的陪伴方案。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <label for="searchInput" class="manual" style="position:absolute;left:-9999px;">搜索启蒙内容</label>
+          <input id="searchInput" type="search" placeholder="搜索启蒙主题，如：语言、感统、情绪" autocomplete="off">
+          <button class="btn small" id="clearSearch" type="button">清空</button>
+        </div>
+        <div class="chips" role="group" aria-label="启蒙内容标签筛选">
+          <button class="chip active" data-tag="all" type="button">全部</button>
+          <button class="chip" data-tag="语言" type="button">语言</button>
+          <button class="chip" data-tag="感官" type="button">感官</button>
+          <button class="chip" data-tag="动手" type="button">动手</button>
+          <button class="chip" data-tag="情绪" type="button">情绪</button>
+        </div>
+      </div>
+
+      <div class="grid-3" id="programGrid">
+        <article class="card" data-tag="语言" data-title="亲子共读绘本 睡前十分钟">
+          <img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=800&q=80" alt="幼儿uu 亲子共读绘本语言启蒙场景" loading="lazy">
+          <div class="card-body">
+            <span class="tag">语言启蒙</span>
+            <h3>亲子共读：睡前十分钟的语言时光</h3>
+            <p>选择画面简单、句式重复的绘本，用不同声音演绎角色，帮助幼儿建立语感与表达欲望，每晚十分钟即可完成。</p>
+            <div class="meta"><span>建议月龄 2–4 岁</span><span>10 分钟</span></div>
+          </div>
+        </article>
+        <article class="card" data-tag="感官" data-title="触觉盒子 感官探索游戏">
+          <img src="https://images.unsplash.com/photo-1596464716127-f2a82984de30?auto=format&fit=crop&w=800&q=80" alt="幼儿uu 触觉盒子感官探索游戏材料" loading="lazy">
+          <div class="card-body">
+            <span class="tag">感官探索</span>
+            <h3>触觉盒子：把好奇心装进纸箱</h3>
+            <p>用棉布、海绵、木块与纸张搭一个触觉盒子，让孩子闭眼触摸并描述感受，是幼儿uu 家庭感统练习的入门方案。</p>
+            <div class="meta"><span>建议月龄 1.5–3 岁</span><span>15 分钟</span></div>
+          </div>
+        </article>
+        <article class="card" data-tag="动手" data-title="小小厨房 揉面团动手能力">
+          <img src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=800&q=80" alt="家长带幼儿在厨房揉面团锻炼动手能力" loading="lazy">
+          <div class="card-body">
+            <span class="tag">动手能力</span>
+            <h3>小小厨房：揉面团里的精细动作</h3>
+            <p>揉、压、捏的动作能锻炼幼儿手部小肌肉。幼儿uu 建议使用安全食材，让孩子参与简单的面团制作过程。</p>
+            <div class="meta"><span>建议月龄 3–6 岁</span><span>25 分钟</span></div>
+          </div>
+        </article>
+        <article class="card" data-tag="情绪" data-title="情绪小怪兽 认识情绪">
+          <img src="https://images.unsplash.com/photo-1544776193-352d25ca82cd?auto=format&fit=crop&w=800&q=80" alt="幼儿uu 幼儿情绪认知绘本与卡片" loading="lazy">
+          <div class="card-body">
+            <span class="tag">情绪认知</span>
+            <h3>情绪小怪兽：教孩子给感受起名字</h3>
+            <p>借助颜色卡片，把开心、生气、难过变成可以看见的颜色，帮助幼儿识别并表达情绪，减少无原因的哭闹。</p>
+            <div class="meta"><span>建议月龄 2–5 岁</span><span>12 分钟</span></div>
+          </div>
+        </article>
+        <article class="card" data-tag="语言" data-title="儿歌接龙 语言节奏训练">
+          <img src="https://images.unsplash.com/photo-1602030028438-4cf153cbae9e?auto=format&fit=crop&w=800&q=80" alt="家长与幼儿一起儿歌接龙语言节奏训练" loading="lazy">
+          <div class="card-body">
+            <span class="tag">语言启蒙</span>
+            <h3>儿歌接龙：用节奏打开语言兴趣</h3>
+            <p>幼儿uu 推荐从两字押韵的短儿歌开始，家长念前半句，孩子接最后两个字，在游戏中积累词汇与节奏感。</p>
+            <div class="meta"><span>建议月龄 1.5–3 岁</span><span>8 分钟</span></div>
+          </div>
+        </article>
+        <article class="card" data-tag="感官" data-title="户外寻色 自然感官练习">
+          <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80" alt="幼儿在户外草坪进行幼儿uu 自然感官探索" loading="lazy">
+          <div class="card-body">
+            <span class="tag">感官探索</span>
+            <h3>户外寻色：把自然当成教室</h3>
+            <p>带着色卡到公园寻找对应的颜色，观察叶片与石头，是幼儿uu 倡导的低成本自然感官练习。</p>
+            <div class="meta"><span>建议月龄 2–6 岁</span><span>30 分钟</span></div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">暂时没有匹配的启蒙内容，试试其他关键词或标签。</p>
+    </div>
+  </section>
+
+  <!-- Activities with like / save -->
+  <section id="activities" aria-labelledby="act-title" style="background:#eef5f2;">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Family Activities</span>
+        <h2 id="act-title">幼儿uu 亲子活动日历</h2>
+        <p>线下的相聚让陪伴变得更有仪式感。幼儿uu 每月在社区与自然场景中组织亲子活动，规模小而精，注重每个孩子的参与感。点击喜欢或收藏，可以记录你感兴趣的活动。</p>
+      </div>
+      <div class="act-grid">
+        <article class="act">
+          <img src="https://images.unsplash.com/photo-1472162072942-cd5147eb3902?auto=format&fit=crop&w=900&q=80" alt="幼儿uu 户外亲子游戏活动中的家长与孩子" loading="lazy">
+          <div class="body">
+            <span class="tag">周末专场</span>
+            <h3>草地亲子游戏日</h3>
+            <p>在草坪上进行追泡泡、彩虹伞与故事接龙等低强度游戏，让幼儿在自然光下跑动、协作，也让家长放下手机，真正投入一次陪伴。</p>
+            <div class="act-actions">
+              <button class="btn small btn-like" type="button" aria-pressed="false">喜欢 <span class="n">126</span></button>
+              <button class="btn small ghost btn-save" type="button" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="act">
+          <img src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=900&q=80" alt="亲子烘焙工作坊中幼儿参与面团制作" loading="lazy">
+          <div class="body">
+            <span class="tag">室内工坊</span>
+            <h3>亲子烘焙小课堂</h3>
+            <p>从称量面粉到捏出小动物造型，孩子全程参与。幼儿uu 的带领老师会引导孩子观察面团变化，在等待烘焙的时间里讲一个关于食物的故事。</p>
+            <div class="act-actions">
+              <button class="btn small btn-like" type="button" aria-pressed="false">喜欢 <span class="n">89</span></button>
+              <button class="btn small ghost btn-save" type="button" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="act">
+          <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=900&q=80" alt="幼儿uu 绘本共读分享会现场" loading="lazy">
+          <div class="body">
+            <span class="tag">阅读分享</span>
+            <h3>绘本共读分享会</h3>
+            <p>每期围绕一本绘本展开，先共读再动手做一件相关的小手工。孩子可以在小群体里练习倾听与表达，家长也能收获选书与讲读的方法。</p>
+            <div class="act-actions">
+              <button class="btn small btn-like" type="button" aria-pressed="false">喜欢 <span class="n">154</span></button>
+              <button class="btn small ghost btn-save" type="button" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="act">
+          <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80" alt="幼儿uu 自然观察家庭日活动中的林间小路" loading="lazy">
+          <div class="body">
+            <span class="tag">自然探索</span>
+            <h3>自然观察家庭日</h3>
+            <p>跟随引导员在林间寻找不同形状的叶子与石头，用放大镜观察纹理。幼儿uu 希望孩子从小学会亲近自然，也学会安静地观察。</p>
+            <div class="act-actions">
+              <button class="btn small btn-like" type="button" aria-pressed="false">喜欢 <span class="n">73</span></button>
+              <button class="btn small ghost btn-save" type="button" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div style="margin-top:1.6rem;display:flex;gap:.8rem;flex-wrap:wrap;">
+        <button class="btn" id="shareBtn" type="button">分享活动日历</button>
+        <button class="btn ghost" id="copyBtn" type="button">复制本页链接</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stories -->
+  <section id="stories" aria-labelledby="story-title">
+    <div class="wrap">
+      <div class="grid-2">
+        <div>
+          <span class="kicker">Growth Stories</span>
+          <h2 id="story-title">来自家庭的幼儿uu 成长记录</h2>
+          <p>在幼儿uu 的社群里，家长们会记录孩子的小变化：第一次主动说「我还想要」，第一次把玩具放回盒子，第一次在陌生人面前完整讲完一个故事。这些瞬间看似微小，却构成了幼儿阶段最真实的成长轨迹。</p>
+          <p>我们整理了三类常见的家庭反馈。其一，陪伴有了结构，家长不再为「陪孩子玩什么」发愁；其二，孩子的表达更清晰，情绪爆发次数减少；其三，家庭成员之间的分工更明确，父母与祖辈能在同一套方法下协作。</p>
+          <button class="btn" id="storyModalBtn" type="button">查看陪伴者故事</button>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1544776193-352d25ca82cd?auto=format&fit=crop&w=900&q=80" alt="幼儿uu 家庭成长记录中的亲子陪伴瞬间" loading="lazy" style="border-radius:24px;box-shadow:var(--shadow);">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title" style="background:#eef5f2;">
+    <div class="wrap">
+      <div class="sec-head" style="text-align:center;margin-left:auto;margin-right:auto;">
+        <span class="kicker">FAQ</span>
+        <h2 id="faq-title">关于幼儿uu 的常见问题</h2>
+      </div>
+      <div class="faq">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">幼儿uu 适合什么年龄段的孩子？<span class="arrow" aria-hidden="true">⌄</span></button>
+          <div class="faq-a"><p>幼儿uu 的内容主要面向 0–6 岁幼儿家庭，按月龄分为 0–1.5 岁、1.5–3 岁、3–6 岁三个区间。每个方案都会标注建议月龄与时长，家长可根据孩子的实际发展情况灵活调整。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">需要额外购买教具吗？<span class="arrow" aria-hidden="true">⌄</span></button>
+          <div class="faq-a"><p>大部分方案使用家中常见物品即可完成，如纸箱、棉布、绘本与厨房食材。少数活动会提供可选材料清单，家长可自行取舍，幼儿uu 不强制购买任何教具。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">线上内容与线下活动有什么区别？<span class="arrow" aria-hidden="true">⌄</span></button>
+          <div class="faq-a"><p>线上内容侧重家庭日常陪伴，随时可查阅；线下活动侧重真实场景中的同伴互动与集体体验。两者互为补充，家长可以先从线上方案开始，再根据孩子状态参加线下活动。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何参与幼儿uu 的亲子活动？<span class="arrow" aria-hidden="true">⌄</span></button>
+          <div class="faq-a"><p>在活动日历中查看当月安排，点击收藏感兴趣的活动，并通过页面底部的联系方式与我们沟通报名。每场活动人数有限，我们会优先安排首次参与的家庭。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">内容是否会持续更新？<span class="arrow" aria-hidden="true">⌄</span></button>
+          <div class="faq-a"><p>幼儿uu 内容团队每月更新启蒙主题与活动方案，并结合家长反馈调整难度与表达方式。你可以通过复制本页链接分享给家人，一起查看最新内容。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA + Contact -->
+  <section id="contact" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="cta">
+        <h2 id="cta-title">和幼儿uu 一起，把陪伴变成日常</h2>
+        <p>无论你是想为孩子寻找一份合适的启蒙方案，还是希望参与一次真实的亲子活动，幼儿uu 都愿意成为你身边的成长伙伴。留下你的需求，我们会尽快回复。</p>
+        <button class="btn" id="joinBtn" type="button">获取陪伴建议</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo"><span class="mark" aria-hidden="true">uu</span>幼儿uu</div>
+        <p>幼儿uu 专注幼儿启蒙与亲子陪伴，用可落地的内容连接家庭与成长。让每一次认真回应，都成为孩子成长的底色。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#intro">品牌介绍</a></li>
+          <li><a href="#program">启蒙内容</a></li>
+          <li><a href="#activities">亲子活动</a></li>
+          <li><a href="#stories">成长故事</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>帮助</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#contact">联系与报名</a></li>
+          <li><a href="#program">月龄内容索引</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>关注幼儿uu</h3>
+        <ul>
+          <li>微信公众号：幼儿uu陪伴</li>
+          <li>工作时间：周一至周日 9:00–18:00</li>
+          <li>合作邮箱：hello@youeruu.example</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 幼儿uu 品牌官方网站 · 保留所有权利</span>
+      <span>用陪伴回答成长</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="totop" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<div class="modal-bg" id="modalBg" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">陪伴建议</h3>
+    <p id="modalText">感谢你对幼儿uu 的关注。请通过页面所示联系方式留言，说明孩子的月龄与你希望改善的陪伴场景，我们会为你整理一份可执行的建议清单。</p>
+    <button class="btn small" id="modalClose" type="button">我知道了</button>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"幼儿uu",
+  "url":"https://www.youeruu.example",
+  "description":"幼儿uu 是专注幼儿启蒙成长与亲子互动的品牌，提供幼儿启蒙内容、亲子活动与家庭陪伴方案。",
+  "foundingDate":"2020",
+  "areaServed":"CN",
+  "knowsAbout":["幼儿启蒙","亲子互动","幼儿成长","早教陪伴"],
+  "contactPoint":{
+    "@type":"ContactPoint",
+    "contactType":"customer service",
+    "email":"hello@youeruu.example",
+    "availableLanguage":["zh-CN"]
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Mobile nav */
+  var burger = document.getElementById('burger');
+  var mainnav = document.getElementById('mainnav');
+  burger.addEventListener('click', function(){
+    var open = mainnav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainnav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      mainnav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* Search + tag filter */
+  var searchInput = document.getElementById('searchInput');
+  var clearBtn = document.getElementById('clearSearch');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#programGrid .card'));
+  var emptyTip = document.getElementById('emptyTip');
+  var activeTag = 'all';
+
+  function filterCards(){
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tag = card.getAttribute('data-tag');
+      var text = (card.getAttribute('data-title') || '') + card.textContent.toLowerCase();
+      var matchTag = (activeTag === 'all') || (tag === activeTag);
+      var matchText = q === '' || text.indexOf(q) !== -1;
+      var show = matchTag && matchText;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  searchInput.addEventListener('input', filterCards);
+  clearBtn.addEventListener('click', function(){
+    searchInput.value = '';
+    filterCards();
+    searchInput.focus();
+  });
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeTag = chip.getAttribute('data-tag');
+      filterCards();
+    });
+  });
+
+  /* Like buttons */
+  document.querySelectorAll('.btn-like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var n = btn.querySelector('.n');
+      var liked = btn.classList.toggle('liked');
+      var count = parseInt(n.textContent, 10);
+      n.textContent = liked ? count + 1 : count - 1;
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      showToast(liked ? '已记录你的喜欢' : '已取消喜欢');
+    });
+  });
+
+  /* Save buttons */
+  document.querySelectorAll('.btn-save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '已收藏' : '收藏';
+      btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      showToast(saved ? '已加入收藏，活动开放报名时会提醒你' : '已取消收藏');
+    });
+  });
+
+  /* Copy link */
+  var copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    function done(){ showToast('链接已复制，可分享给家人'); }
+    function fail(){ showToast('复制失败，请手动复制地址栏链接'); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(fail);
+    } else {
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = url;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        done();
+      } catch(e){ fail(); }
+    }
+  });
+
+  /* Share */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    if(navigator.share){
+      navigator.share({
+        title: '幼儿uu 亲子活动日历',
+        text: '幼儿uu 每月亲子活动安排，一起参与真实的陪伴。',
+        url: window.location.href
+      }).catch(function(){});
+    } else {
+      showToast('请复制本页链接，分享给家人或朋友');
+    }
+  });
+
+  /* FAQ accordion */
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.faq-item');
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* Back to top */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 500){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* Modal */
+  var modalBg = document.getElementById('modalBg');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalText = document.getElementById('modalText');
+  var modalClose = document.getElementById('modalClose');
+
+  function openModal(title, text){
+    modalTitle.textContent = title;
+    modalText.textContent = text;
+    modalBg.classList.add('show');
+    modalClose.focus();
+  }
+  function closeModal(){
+    modalBg.classList.remove('show');
+  }
+  document.getElementById('joinBtn').addEventListener('click', function(){
+    openModal('获取陪伴建议', '感谢你对幼儿uu 的关注。请通过页面所示联系方式留言，说明孩子的月龄与你希望改善的陪伴场景，我们会为你整理一份可执行的建议清单。');
+  });
+  document.getElementById('storyModalBtn').addEventListener('click', function(){
+    openModal('陪伴者故事', '一位妈妈说，她最珍惜的是每晚和孩子的十分钟共读。幼儿uu 记录这样的故事，是想提醒更多家庭：陪伴不必宏大，稳定而持续的小事，就是幼儿成长最需要的力量。');
+  });
+  modalClose.addEventListener('click', closeModal);
+  modalBg.addEventListener('click', function(e){
+    if(e.target === modalBg){ closeModal(); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modalBg.classList.contains('show')){ closeModal(); }
+  });
+
+  /* Init */
+  filterCards();
+})();
+</script>
+</body>
+</html>
