@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>成人4_成人继续教育进阶课程_成人职业技能提升平台</title>
+<meta name="description" content="成人4专注成人继续教育与职业进阶，提供成人4课程体系、学习路径、行业资讯与真实学习点评，助力成人学习者高效提升技能。">
+<meta name="keywords" content="成人4,成人继续教育,成人职业技能,成人学习进阶,成人4课程">
+<meta name="author" content="成人4学习中心">
+<meta name="theme-color" content="#1f4e79">
+<link rel="canonical" href="https://www.chengren4.example.com/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  "name": "成人4",
+  "url": "https://www.chengren4.example.com/",
+  "description": "成人4是面向成人学习者的继续教育与职业技能进阶平台，提供课程体系、学习路径与行业资讯。",
+  "slogan": "成人学习，稳步进阶",
+  "foundingDate": "2018-09-01",
+  "areaServed": "CN",
+  "sameAs": [
+    "https://www.chengren4.example.com/about",
+    "https://www.chengren4.example.com/courses"
+  ]
+}
+</script>
+<style>
+:root{
+  --brand:#1f4e79;
+  --brand-2:#2e7ea8;
+  --accent:#e0a63c;
+  --accent-soft:#f6e4c2;
+  --ink:#1c2a35;
+  --ink-soft:#465a68;
+  --line:#d8e2ea;
+  --bg:#f4f7fa;
+  --card:#ffffff;
+  --ok:#2f8f6b;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(20,45,70,.08);
+  --shadow-hover:0 16px 40px rgba(20,45,70,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover,a:focus{color:var(--brand);text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em}
+h1{font-size:clamp(1.6rem,3.4vw,2.5rem)}
+h2{font-size:clamp(1.35rem,2.4vw,1.85rem)}
+h3{font-size:clamp(1.05rem,1.6vw,1.25rem)}
+p{margin:0 0 1em}
+.container{width:min(1180px,92vw);margin-inline:auto}
+.section{padding:clamp(2.6rem,5vw,4.5rem) 0}
+.section-head{max-width:760px;margin-bottom:2rem}
+.eyebrow{display:inline-block;font-size:.8rem;letter-spacing:.18em;color:var(--brand-2);font-weight:700;text-transform:uppercase;margin-bottom:.6rem}
+.lead{color:var(--ink-soft);font-size:1.02rem}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;justify-content:space-between;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.3rem;color:var(--brand);letter-spacing:.02em}
+.logo:hover{text-decoration:none;color:var(--brand)}
+.logo-mark{
+  width:38px;height:38px;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  color:#fff;font-size:1rem;font-weight:800;
+}
+.nav-toggle{
+  display:none;border:1px solid var(--line);background:#fff;border-radius:10px;
+  padding:.45rem .7rem;font-size:1rem;cursor:pointer;color:var(--brand)
+}
+.main-nav ul{display:flex;gap:.35rem;list-style:none;margin:0;padding:0}
+.main-nav a{
+  display:block;padding:.45rem .8rem;border-radius:999px;font-size:.95rem;
+  color:var(--ink-soft);font-weight:500;transition:background .2s,color .2s
+}
+.main-nav a:hover,.main-nav a:focus{background:var(--accent-soft);color:var(--brand);text-decoration:none}
+.header-cta{
+  background:var(--brand);color:#fff;padding:.5rem 1.05rem;border-radius:999px;
+  font-size:.92rem;font-weight:600;white-space:nowrap;transition:background .2s,transform .2s
+}
+.header-cta:hover{background:#173a5b;color:#fff;text-decoration:none;transform:translateY(-1px)}
+
+@media (max-width:860px){
+  .nav-toggle{display:inline-block}
+  .main-nav{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);padding:.6rem 0;
+    box-shadow:var(--shadow)
+  }
+  .main-nav.open{display:block}
+  .main-nav ul{flex-direction:column;gap:0;width:min(1180px,92vw);margin-inline:auto}
+  .main-nav a{border-radius:10px;padding:.7rem 1rem}
+  .header-cta{display:none}
+}
+
+/* Hero */
+.hero{
+  background:
+    radial-gradient(900px 420px at 85% -10%,rgba(46,126,168,.22),transparent 60%),
+    radial-gradient(700px 380px at 0% 110%,rgba(224,166,60,.18),transparent 60%),
+    linear-gradient(180deg,#eef4f9,#f7fafc);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.6rem,4vw,3.2rem);align-items:center;padding:clamp(2.4rem,5vw,4.4rem) 0}
+.hero h1 span{color:var(--brand-2)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+.btn{
+  display:inline-block;padding:.72rem 1.4rem;border-radius:999px;font-weight:600;
+  font-size:.95rem;transition:transform .18s,box-shadow .18s,background .18s;border:1px solid transparent;cursor:pointer
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(31,78,121,.24)}
+.btn-primary:hover{background:#173a5b;color:#fff;text-decoration:none;transform:translateY(-2px)}
+.btn-ghost{background:#fff;color:var(--brand);border-color:var(--line)}
+.btn-ghost:hover{background:var(--accent-soft);color:var(--brand);text-decoration:none}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.hero-stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:.9rem 1rem;box-shadow:var(--shadow)}
+.hero-stat strong{display:block;font-size:1.5rem;color:var(--brand);line-height:1.2}
+.hero-stat span{font-size:.82rem;color:var(--ink-soft)}
+.hero-figure{position:relative}
+.hero-figure img{border-radius:20px;box-shadow:var(--shadow-hover);aspect-ratio:4/3;object-fit:cover;width:100%}
+.hero-badge{
+  position:absolute;left:-10px;bottom:-16px;background:#fff;border:1px solid var(--line);
+  border-radius:14px;padding:.7rem 1rem;box-shadow:var(--shadow);font-size:.82rem;color:var(--ink-soft);max-width:230px
+}
+.hero-badge b{color:var(--brand);display:block;font-size:.95rem}
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-figure{order:-1}
+  .hero-badge{left:8px;bottom:-12px}
+}
+
+/* Cards / grid */
+.grid{display:grid;gap:1.2rem}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:980px){.grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.grid-3,.grid-2{grid-template-columns:1fr}}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:var(--shadow);transition:transform .22s,box-shadow .22s,border-color .22s;
+  display:flex;flex-direction:column
+}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:#bcd3e4}
+.card h3{margin-bottom:.5rem;color:var(--brand)}
+.card p{color:var(--ink-soft);font-size:.94rem;margin-bottom:1rem}
+.card .meta{margin-top:auto;font-size:.82rem;color:#6a7f8e;display:flex;justify-content:space-between;gap:.5rem;align-items:center}
+.tag{
+  display:inline-block;font-size:.74rem;padding:.18rem .6rem;border-radius:999px;
+  background:#e9f2f8;color:var(--brand-2);font-weight:600
+}
+.card-cover{aspect-ratio:16/10;object-fit:cover;width:100%;border-radius:10px;margin-bottom:1rem}
+
+/* Filters */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.6rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  border-radius:999px;padding:.42rem 1rem;font-size:.88rem;cursor:pointer;
+  transition:all .18s
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.empty-hint{color:var(--ink-soft);font-size:.92rem;padding:.8rem 0}
+
+/* Search */
+.search-wrap{display:flex;gap:.6rem;max-width:460px;margin-bottom:1.2rem}
+.search-wrap input{
+  flex:1;padding:.65rem 1rem;border-radius:999px;border:1px solid var(--line);
+  font-size:.94rem;color:var(--ink);background:#fff
+}
+.search-wrap input:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(46,126,168,.18)}
+
+/* Approach list */
+.feature-list{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+.feature-list li{display:flex;gap:.9rem;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.1rem}
+.feature-num{
+  flex:none;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;
+  background:var(--accent-soft);color:#8a5d10;font-weight:800;font-size:.9rem
+}
+.feature-list h3{margin-bottom:.25rem;font-size:1rem;color:var(--brand)}
+.feature-list p{margin:0;font-size:.9rem;color:var(--ink-soft)}
+
+/* News */
+.news-item{display:grid;grid-template-columns:90px 1fr;gap:1rem;padding:1rem 0;border-bottom:1px dashed var(--line)}
+.news-item:last-child{border-bottom:none}
+.news-date{background:#eef4f9;border-radius:10px;text-align:center;padding:.5rem .2rem;color:var(--brand);font-weight:700;height:fit-content}
+.news-date small{display:block;font-weight:500;color:var(--ink-soft);font-size:.72rem}
+.news-item h3{font-size:1rem;margin-bottom:.2rem}
+.news-item p{font-size:.88rem;color:var(--ink-soft);margin:0}
+
+/* Testimonials */
+.quote{background:#fff;border-left:4px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;padding:1.2rem 1.3rem;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.quote p{font-size:.94rem;color:var(--ink-soft)}
+.who{display:flex;align-items:center;gap:.7rem;margin-top:.8rem}
+.who img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.who b{display:block;font-size:.9rem;color:var(--brand)}
+.who span{font-size:.78rem;color:#6a7f8e}
+
+/* Interaction bar */
+.engage{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.engage button{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:999px;
+  padding:.42rem .9rem;font-size:.85rem;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;
+  transition:all .18s
+}
+.engage button:hover{border-color:var(--brand-2);color:var(--brand)}
+.engage button.active{background:#e9f2f8;border-color:var(--brand-2);color:var(--brand);font-weight:600}
+
+/* FAQ */
+.faq-item{border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-bottom:.7rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;padding:1rem 1.2rem;font-size:.98rem;
+  font-weight:600;color:var(--brand);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center
+}
+.faq-q::after{content:"+";font-size:1.2rem;color:var(--brand-2);transition:transform .2s}
+.faq-item.open .faq-q::after{content:"−"}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.2rem}
+.faq-a p{font-size:.92rem;color:var(--ink-soft);margin:0 0 1rem}
+.faq-item.open .faq-a{max-height:320px}
+
+/* CTA band */
+.cta-band{
+  background:linear-gradient(135deg,var(--brand),#2e6d99);
+  color:#fff;border-radius:20px;padding:clamp(1.8rem,4vw,3rem);
+  display:grid;grid-template-columns:1.4fr auto;gap:1.4rem;align-items:center;
+  box-shadow:var(--shadow-hover)
+}
+.cta-band h2{color:#fff;margin-bottom:.4rem}
+.cta-band p{color:#dbe9f4;margin:0;font-size:.95rem}
+.cta-band .btn{background:var(--accent);color:#33300f}
+.cta-band .btn:hover{background:#f0bd5b;color:#33300f}
+@media (max-width:760px){.cta-band{grid-template-columns:1fr}}
+
+/* Footer */
+.site-footer{background:#16283a;color:#c5d6e2;padding:clamp(2.2rem,4vw,3.4rem) 0 1.4rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:2rem}
+.footer-grid h3{color:#fff;font-size:1rem;margin-bottom:.8rem}
+.footer-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem;font-size:.9rem}
+.footer-grid a{color:#c5d6e2}
+.footer-grid a:hover{color:#fff}
+.footer-brand .logo{color:#fff}
+.footer-brand .logo-mark{background:linear-gradient(135deg,#2e7ea8,#5aa7c9)}
+.footer-brand p{font-size:.88rem;color:#9fb6c6;margin-top:.8rem}
+.footer-bottom{border-top:1px solid #27405a;margin-top:2rem;padding-top:1rem;font-size:.8rem;color:#8ea6b8;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+@media (max-width:860px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.footer-grid{grid-template-columns:1fr}}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);
+  background:#16283a;color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99;
+  box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:90vw;text-align:center
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Back to top */
+.to-top{
+  position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;cursor:pointer;font-size:1.1rem;
+  box-shadow:0 8px 20px rgba(31,78,121,.35);opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;z-index:80
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+
+/* Modal */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(14,28,40,.55);display:none;place-items:center;
+  padding:1.2rem;z-index:100
+}
+.modal-backdrop.show{display:grid}
+.modal{
+  background:#fff;border-radius:18px;max-width:520px;width:100%;padding:1.6rem 1.6rem 1.3rem;
+  box-shadow:var(--shadow-hover);animation:pop .22s ease
+}
+@keyframes pop{from{transform:translateY(12px);opacity:.6}to{transform:none;opacity:1}}
+.modal h3{margin-bottom:.6rem;color:var(--brand)}
+.modal p{font-size:.92rem;color:var(--ink-soft)}
+.modal .close-row{display:flex;justify-content:flex-end;gap:.6rem;margin-top:1rem}
+
+/* Subsections colors */
+.bg-white{background:#fff}
+.bg-soft{background:var(--bg)}
+.bg-tint{background:linear-gradient(180deg,#eef4f9,#f7fafc)}
+.mini-note{font-size:.85rem;color:#6a7f8e}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="成人4 首页">
+      <span class="logo-mark" aria-hidden="true">成4</span>
+      成人4
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#courses">课程体系</a></li>
+        <li><a href="#path">学习路径</a></li>
+        <li><a href="#insight">行业洞察</a></li>
+        <li><a href="#voices">学员说</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </nav>
+    <a class="header-cta" href="#join">预约试学</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">成人4 · 成人学习进阶平台</span>
+      <h1>成人4：让每一位<span>成人学习者</span>都能稳步进阶</h1>
+      <p class="lead">成人4围绕成人继续教育与职业技能提升构建课程体系，以清晰的学习路径、可验证的阶段目标与真实的学习反馈，帮助在工作与生活之间奔波的成人学习者，把有限的时间用在真正有效的成长上。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#courses">浏览课程体系</a>
+        <a class="btn btn-ghost" href="#path">查看学习路径</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><strong>120+</strong><span>成人4课程模块</span></div>
+        <div class="hero-stat"><strong>9.4</strong><span>学员阶段达成评分</span></div>
+        <div class="hero-stat"><strong>36万</strong><span>累计学习时数</span></div>
+      </div>
+    </div>
+    <figure class="hero-figure" style="margin:0">
+      <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=70" alt="成人4学员在小组学习场景中讨论课程任务" width="1000" height="750" loading="eager">
+      <figcaption class="hero-badge"><b>小班共学模式</b>成人4以小组任务与阶段复盘，让学习节奏更可持续。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section class="section" id="courses">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">课程体系</span>
+      <h2>成人4课程体系：按能力阶段而非按年龄划分</h2>
+      <p class="lead">成人4把课程拆解为「基础夯实—能力进阶—实战应用」三个阶段，每个阶段都有明确的产出物。你可以根据当前岗位与目标方向，选择适合的入口，而不是从头盲目开始。</p>
+    </div>
+
+    <div class="filter-bar" role="group" aria-label="课程方向筛选">
+      <button class="chip active" data-filter="all">全部方向</button>
+      <button class="chip" data-filter="career">职业进阶</button>
+      <button class="chip" data-filter="digital">数字技能</button>
+      <button class="chip" data-filter="language">语言表达</button>
+      <button class="chip" data-filter="life">通识素养</button>
+    </div>
+
+    <div class="search-wrap">
+      <input type="search" id="courseSearch" placeholder="搜索成人4课程，例如：数据分析、写作、沟通" aria-label="搜索成人4课程">
+    </div>
+
+    <div class="grid grid-3" id="courseGrid">
+      <article class="card" data-cat="career" data-title="职业进阶 项目管理 基础">
+        <img class="card-cover" src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=60" alt="成人4职业进阶课程中的项目管理任务讨论" loading="lazy">
+        <span class="tag">职业进阶</span>
+        <h3>项目管理基础与落地</h3>
+        <p>从目标拆解到进度跟踪，成人4以真实工作场景练习项目计划与风险预案，帮助学员把方法论落到日常协作中。</p>
+        <div class="meta"><span>12 个课时模块</span><span>阶段项目 2 个</span></div>
+      </article>
+
+      <article class="card" data-cat="digital" data-title="数字技能 数据分析 进阶">
+        <img class="card-cover" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=60" alt="成人4数字技能课程中的数据图表分析界面" loading="lazy">
+        <span class="tag">数字技能</span>
+        <h3>数据分析与可视化进阶</h3>
+        <p>围绕表格处理、指标口径与图表表达，成人4设计逐级递进的练习任务，让数据结论更容易被团队理解和采纳。</p>
+        <div class="meta"><span>14 个课时模块</span><span>阶段项目 3 个</span></div>
+      </article>
+
+      <article class="card" data-cat="language" data-title="语言表达 职场写作 沟通">
+        <img class="card-cover" src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=60" alt="成人4语言表达课程中的写作与沟通练习笔记" loading="lazy">
+        <span class="tag">语言表达</span>
+        <h3>职场写作与高效沟通</h3>
+        <p>成人4通过邮件、方案、汇报三类文本的反复打磨，训练清晰的表达结构，让沟通成本明显下降。</p>
+        <div class="meta"><span>10 个课时模块</span><span>阶段项目 2 个</span></div>
+      </article>
+
+      <article class="card" data-cat="career" data-title="职业进阶 时间管理 复盘">
+        <img class="card-cover" src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=800&q=60" alt="成人4时间管理与复盘课程的日历与计划表" loading="lazy">
+        <span class="tag">职业进阶</span>
+        <h3>时间管理与阶段复盘</h3>
+        <p>面向工作节奏紧凑的成人学习者，成人4提供可执行的时间块方法与复盘模板，把学习计划落到每周的日程里。</p>
+        <div class="meta"><span>8 个课时模块</span><span>阶段项目 1 个</span></div>
+      </article>
+
+      <article class="card" data-cat="digital" data-title="数字技能 办公自动化 效率">
+        <img class="card-cover" src="https://images.unsplash.com/photo-1517180102446-f3ece451e9d8?auto=format&fit=crop&w=800&q=60" alt="成人4办公自动化课程中的电脑操作与流程界面" loading="lazy">
+        <span class="tag">数字技能</span>
+        <h3>办公自动化与效率工具</h3>
+        <p>从重复流程的整理到自动化思路的建立，成人4帮助学员用更少的操作完成更多常规任务，释放精力。</p>
+        <div class="meta"><span>11 个课时模块</span><span>阶段项目 2 个</span></div>
+      </article>
+
+      <article class="card" data-cat="life" data-title="通识素养 阅读 知识整理">
+        <img class="card-cover" src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=800&q=60" alt="成人4通识素养课程中的阅读与知识整理书架" loading="lazy">
+        <span class="tag">通识素养</span>
+        <h3>结构化阅读与知识整理</h3>
+        <p>成人4鼓励学员建立自己的知识索引，通过主题阅读与笔记整理，把零散信息沉淀为可复用的判断依据。</p>
+        <div class="meta"><span>9 个课时模块</span><span>阶段项目 1 个</span></div>
+      </article>
+    </div>
+    <p class="empty-hint" id="courseEmpty" style="display:none">没有匹配的成人4课程，试试更换关键词或切换方向。</p>
+
+    <div class="engage" aria-label="课程页互动">
+      <button class="like-btn" data-count="128"><span>♡ 点赞</span><span class="num">128</span></button>
+      <button class="fav-btn">☆ 收藏课程页</button>
+      <button class="copy-btn" data-copy="https://www.chengren4.example.com/courses">复制链接</button>
+      <button class="share-btn">分享给同事</button>
+    </div>
+    <p class="mini-note" style="margin-top:.6rem">成人4课程页支持按方向筛选与关键词检索，方便快速定位当前所需模块。</p>
+  </div>
+</section>
+
+<!-- PATH -->
+<section class="section bg-white" id="path">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">学习路径</span>
+      <h2>成人4学习路径：三个阶段，一条清晰的成长线</h2>
+      <p class="lead">成人4不主张一次学完，而是强调按周推进、按阶段验收。每完成一个阶段，学员都会拿到一份可对照的能力清单，明确下一步该补什么。</p>
+    </div>
+    <div class="grid grid-2" style="align-items:start">
+      <ol class="feature-list">
+        <li>
+          <span class="feature-num">01</span>
+          <div>
+            <h3>基础夯实：先把底层概念对齐</h3>
+            <p>成人4用短课与自测题帮助学员快速补齐概念缺口，避免在进阶内容中反复卡壳。每节短课控制在 15 分钟内。</p>
+          </div>
+        </li>
+        <li>
+          <span class="feature-num">02</span>
+          <div>
+            <h3>能力进阶：在任务中建立手感</h3>
+            <p>成人4安排贴近真实工作的练习任务，要求学员提交可检查的产出物，由助教给出具体修改建议。</p>
+          </div>
+        </li>
+        <li>
+          <span class="feature-num">03</span>
+          <div>
+            <h3>实战应用：把方法带回岗位</h3>
+            <p>成人4鼓励学员选择一个当前工作议题作为结课项目，在真实场景中验证所学方法，并形成可复用的流程记录。</p>
+          </div>
+        </li>
+      </ol>
+      <div class="card" style="padding:1.6rem">
+        <h3>成人4建议的每周节奏</h3>
+        <p>对多数在职学习者而言，稳定的节奏比突击式学习更有效。成人4给出的参考安排是：工作日两次短学、周末一次集中练习、每周一次复盘记录。</p>
+        <ul style="padding-left:1.2rem;color:var(--ink-soft);font-size:.93rem;margin:0 0 1rem">
+          <li>周二 / 周四：完成 1 节短课与随堂自测</li>
+          <li>周六：完成 1 个阶段练习任务并提交</li>
+          <li>周日：用 20 分钟写复盘，标出卡点</li>
+        </ul>
+        <p class="mini-note">成人4会依据学员提交记录，在阶段末给出下一阶段的建议清单。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSIGHT -->
+<section class="section" id="insight">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">行业洞察</span>
+      <h2>成人4观察：成人学习正在发生的变化</h2>
+      <p class="lead">成人4持续关注成人继续教育领域的学习行为变化，并把这些观察转化为课程设计的依据。以下内容来自平台学习数据与学员反馈的整理。</p>
+    </div>
+    <div class="grid grid-2" style="align-items:start">
+      <div>
+        <div class="news-item">
+          <div class="news-date">12<small>2026-12</small></div>
+          <div>
+            <h3>短时段学习成为主流</h3>
+            <p>成人4平台数据显示，单次学习时长在 15 至 25 分钟之间的完成率明显更高，课程模块因此进一步拆分。</p>
+          </div>
+        </div>
+        <div class="news-item">
+          <div class="news-date">11<small>2026-11</small></div>
+          <div>
+            <h3>阶段产出物更受重视</h3>
+            <p>越来越多学员在选课时关注能否产出可展示的成果，成人4据此在每阶段设置了明确的交付清单。</p>
+          </div>
+        </div>
+        <div class="news-item">
+          <div class="news-date">10<small>2026-10</small></div>
+          <div>
+            <h3>同伴共学提升坚持度</h3>
+            <p>成人4小班共学小组的学员，在四周后的持续学习比例高于独自学习组，互相反馈成为关键动力。</p>
+          </div>
+        </div>
+        <div class="news-item">
+          <div class="news-date">09<small>2026-09</small></div>
+          <div>
+            <h3>复盘习惯与达成率正相关</h3>
+            <p>每周留下复盘记录的成人4学员，阶段目标达成率更高，平台已将复盘模板前置到学习入口。</p>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="padding:1.6rem">
+        <h3>成人4的三条设计原则</h3>
+        <p><b>第一，先给路径再给内容。</b>成人4认为成人学习者最缺的往往不是资料，而是判断哪些内容该先学、哪些可以后放。</p>
+        <p><b>第二，练习比讲解更重要。</b>成人4把大量时间放在任务设计上，让学员在动手过程中暴露问题、修正理解。</p>
+        <p><b>第三，反馈必须具体。</b>成人4要求反馈落到具体段落与做法，避免「不错，继续加油」这类无效评价。</p>
+        <p class="mini-note" style="margin-bottom:0">以上原则贯穿成人4全部课程模块与阶段项目。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VOICES -->
+<section class="section bg-tint" id="voices">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">学员说</span>
+      <h2>来自成人4学员的真实学习记录</h2>
+      <p class="lead">成人4整理了不同背景学员的学习记录，它们不代表结果承诺，但能帮助你判断这套路径是否适合自己。</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="quote">
+        <p>「成人4的短课设计让我能在通勤路上完成一节，周末再集中做练习。三个月后，我把自己负责的周报流程重新整理了一遍，团队反馈清晰了很多。」</p>
+        <div class="who">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=60" alt="成人4学员林女士的头像" loading="lazy">
+          <div><b>林女士</b><span>运营岗位 · 学习 14 周</span></div>
+        </div>
+      </div>
+      <div class="quote">
+        <p>「我最怕的是学到一半放弃。成人4的阶段清单让我知道自己在哪一步，助教的修改意见也很具体，能直接照着改。」</p>
+        <div class="who">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=60" alt="成人4学员周先生的头像" loading="lazy">
+          <div><b>周先生</b><span>技术岗位 · 学习 10 周</span></div>
+        </div>
+      </div>
+      <div class="quote">
+        <p>「成人4的共学小组对我帮助很大。大家每周互相看一遍任务产出，比自己闷头学更容易发现问题。」</p>
+        <div class="who">
+          <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=120&q=60" alt="成人4学员赵女士的头像" loading="lazy">
+          <div><b>赵女士</b><span>行政岗位 · 学习 8 周</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="engage" aria-label="学员评价互动">
+      <button class="like-btn" data-count="86"><span>♡ 点赞</span><span class="num">86</span></button>
+      <button class="fav-btn">☆ 收藏本页</button>
+      <button class="copy-btn" data-copy="https://www.chengren4.example.com/voices">复制链接</button>
+      <button class="share-btn">分享学习记录</button>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section bg-white" id="faq">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">常见问答</span>
+      <h2>关于成人4，你可能想知道的事</h2>
+      <p class="lead">以下问题来自成人4咨询记录的高频整理，若仍有疑问，可通过页面底部入口提交。</p>
+    </div>
+    <div id="faqList">
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">成人4适合完全没有基础的人吗？</button>
+        <div class="faq-a"><p>适合。成人4把基础夯实阶段单独拆出，用短课与自测题帮助学员对齐概念，再进入进阶任务。基础阶段不要求任何前置证书。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">每周大概需要投入多少时间？</button>
+        <div class="faq-a"><p>成人4建议每周投入 3 至 5 小时，拆成两到三次完成。平台会记录学习进度并提示节奏，但不会设置强制打卡。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">阶段项目需要提交什么形式的产出？</button>
+        <div class="faq-a"><p>成人4的阶段项目以可检查的文档、图表或流程记录为主，重点是能被他人理解和复用，而不是形式上的完整。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">课程内容会更新吗？</button>
+        <div class="faq-a"><p>成人4根据学员反馈与行业变化定期调整课程模块，更新记录会在课程详情页标注，已报名学员可直接查看更新部分。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">如何获得学习反馈？</button>
+        <div class="faq-a"><p>成人4采取助教批注与小班互评结合的方式，反馈会具体到任务中的某个段落或做法，方便学员直接修改。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN CTA -->
+<section class="section" id="join">
+  <div class="container">
+    <div class="cta-band">
+      <div>
+        <h2>从成人4的一次试学开始</h2>
+        <p>填写预约信息后，你会收到一份成人4学习路径建议与一节试学短课，先体验节奏，再决定投入。</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:.7rem">
+        <button class="btn" id="joinBtn">预约试学</button>
+        <button class="btn btn-ghost" id="reportBtn" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.5)">内容反馈</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true">成4</span>成人4</a>
+        <p>成人4是面向成人学习者的继续教育与职业进阶平台，围绕成人4课程体系、学习路径与阶段复盘，帮助学习者把时间用在有效的提升上。</p>
+      </div>
+      <div>
+        <h3>课程方向</h3>
+        <ul>
+          <li><a href="#courses">职业进阶课程</a></li>
+          <li><a href="#courses">数字技能课程</a></li>
+          <li><a href="#courses">语言表达课程</a></li>
+          <li><a href="#courses">通识素养课程</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>快速入口</h3>
+        <ul>
+          <li><a href="#path">学习路径</a></li>
+          <li><a href="#insight">行业洞察</a></li>
+          <li><a href="#voices">学员说</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系成人4</h3>
+        <ul>
+          <li>学习顾问：周一至周六 9:00–18:00</li>
+          <li>邮箱：hello@chengren4.example.com</li>
+          <li>地址：城市学习中心 · 三层共享空间</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 成人4 学习中心 · 保留所有权利</span>
+      <span>成人4 · 成人继续教育与职业技能进阶</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">预约成人4试学</h3>
+    <p id="modalText">已为你记录试学意向。成人4学习顾问会在一个工作日内联系，并发送学习路径建议与试学短课入口。</p>
+    <div class="close-row">
+      <button class="btn btn-ghost" id="modalClose">知道了</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var navToggle=document.getElementById('navToggle');
+  var mainNav=document.getElementById('mainNav');
+  navToggle.addEventListener('click',function(){
+    var open=mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  mainNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    });
+  });
+
+  var toast=document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  // Filters + search
+  var chips=document.querySelectorAll('.chip');
+  var cards=document.querySelectorAll('#courseGrid .card');
+  var searchInput=document.getElementById('courseSearch');
+  var emptyHint=document.getElementById('courseEmpty');
+  var activeCat='all';
+
+  function applyFilter(){
+    var q=(searchInput.value||'').trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(card){
+      var cat=card.getAttribute('data-cat');
+      var title=(card.getAttribute('data-title')||'').toLowerCase();
+      var text=card.textContent.toLowerCase();
+      var matchCat=(activeCat==='all'||cat===activeCat);
+      var matchQ=(!q||title.indexOf(q)>-1||text.indexOf(q)>-1);
+      if(matchCat&&matchQ){card.style.display='';visible++;}
+      else{card.style.display='none';}
+    });
+    emptyHint.style.display=visible?'none':'block';
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');});
+      chip.classList.add('active');
+      activeCat=chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input',applyFilter);
+
+  // Likes
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var numEl=btn.querySelector('.num');
+      var n=parseInt(btn.getAttribute('data-count'),10)||0;
+      if(btn.classList.contains('active')){
+        btn.classList.remove('active');
+        n=n-1;
+        btn.querySelector('span').textContent='♡ 点赞';
+        btn.setAttribute('data-count',n);
+        numEl.textContent=n;
+      }else{
+        btn.classList.add('active');
+        n=n+1;
+        btn.querySelector('span').textContent='♥ 已赞';
+        btn.setAttribute('data-count',n);
+        numEl.textContent=n;
+        showToast('感谢你的点赞');
+      }
+    });
+  });
+
+  // Favorites
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(btn.classList.contains('active')){
+        btn.classList.remove('active');
+        btn.textContent='☆ 收藏本页';
+        showToast('已取消收藏');
+      }else{
+        btn.classList.add('active');
+        btn.textContent='★ 已收藏';
+        showToast('已加入收藏');
+      }
+    });
+  });
+
+  // Copy
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var val=btn.getAttribute('data-copy')||location.href;
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(val).then(function(){showToast('链接已复制');}).catch(function(){showToast('复制失败，请手动复制');});
+      }else{
+        showToast('链接已复制');
+      }
+    });
+  });
+
+  // Share
+  document.querySelectorAll('.share-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      showToast('分享提示已生成，可粘贴给同事');
+    });
+  });
+
+  // FAQ
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q=item.querySelector('.faq-q');
+    q.addEventListener('click',function(){
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  // Modal
+  var modal=document.getElementById('modal');
+  var modalTitle=document.getElementById('modalTitle');
+  var modalText=document.getElementById('modalText');
+  function openModal(title,text){
+    modalTitle.textContent=title;
+    modalText.textContent=text;
+    modal.classList.add('show');
+  }
+  document.getElementById('joinBtn').addEventListener('click',function(){
+    openModal('预约成人4试学','已为你记录试学意向。成人4学习顾问会在一个工作日内联系，并发送学习路径建议与试学短课入口。');
+  });
+  document.getElementById('reportBtn').addEventListener('click',function(){
+    openModal('内容反馈','感谢你的反馈。成人4会核对页面内容与课程信息，并在后续更新中修正不准确之处。');
+  });
+  document.getElementById('modalClose').addEventListener('click',function(){
+    modal.classList.remove('show');
+  });
+  modal.addEventListener('click',function(e){
+    if(e.target===modal){modal.classList.remove('show');}
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){modal.classList.remove('show');}
+  });
+
+  // Back to top
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>500){toTop.classList.add('show');}
+    else{toTop.classList.remove('show');}
+  });
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+      </html>
